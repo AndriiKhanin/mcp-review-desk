@@ -1,0 +1,32 @@
+name: Product suggestion
+description: Share a public, non-sensitive workflow improvement
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: This is public. For private feedback write to contact@khanincreative.com. Do not include contact details, server URLs, logs, credentials or customer information.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Setup
+        - Release review
+        - Access decisions
+        - Reports
+        - Other workflow
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What change would make your next release easier?
+    validations:
+      required: true
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Public feedback
+      options:
+        - label: My suggestion contains no private information.
+          required: true
