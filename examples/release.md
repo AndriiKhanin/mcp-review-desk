@@ -21,4 +21,4 @@ A controlled HTTPS fixture provided three synthetic cases. The policy required t
 
 An unavailable policy decision stays unverified. Missing access evidence cannot establish a denial. Results describe this isolated fixture and the specified examples only.
 
-[Ask about a guided pilot](mailto:contact@khanincreative.com?subject=MCP%20Review%20Desk%20pilot)
+[Ask about a release review from €190](mailto:contact@khanincreative.com?subject=MCP%20Review%20Desk%20pilot)

@@ -2,7 +2,7 @@
 
 **Know what changed before you ship an MCP server.**
 
-[Walk through a release](examples/release.md) · [Try the free suite](https://github.com/AndriiKhanin/mcp-agent-security-test-suite) · [Request a €590 pilot](mailto:contact@khanincreative.com?subject=MCP%20Review%20Desk%20pilot&body=Team%3A%20%0AWorkflow%20to%20check%3A%20%0ATime%20zone%3A%20) · [По-русски](README.ru.md)
+[Walk through a release](examples/release.md) · [Try the free suite](https://github.com/AndriiKhanin/mcp-agent-security-test-suite) · [Get a release review from €190](mailto:contact@khanincreative.com?subject=MCP%20Review%20Desk%20pilot&body=Team%3A%20%0AWorkflow%20to%20check%3A%20%0ATime%20zone%3A%20) · [По-русски](README.ru.md)
 
 Your AI assistant could read a record yesterday. Today the server still responds, but the role has lost access and a field has disappeared. Would your release pipeline notice?
 
@@ -33,13 +33,18 @@ These results come from an isolated test server. [See the before-and-after repor
 
 The public suite is open source. Enterprise is privately distributed for evaluation and licensed deployment. Compatibility results come from your client tests. A passing check covers the agreed cases only.
 
-## Guided pilot · €590
+## One project, two ways to start
 
-We work with your team on **one authorized MCP server and one release workflow**. The pilot includes a fresh 30-day evaluation, up to two agreed reads, one permission decision where your access system supports it, a findings review and one retest. You receive a report with expected and observed behavior, the likely impact and the next action for each mismatch.
+| Service | One-time price | What your team keeps |
+| --- | ---: | --- |
+| Release review | €190 | A report with the expected and observed behavior, impact and next step for each mismatch. One retest within 30 days is included. |
+| CI setup and handover | €590 total | Everything in the review, plus reusable tests, one configured CI pipeline and a walkthrough so your team can rerun the checks. Includes a 30-day Enterprise evaluation. |
 
-We confirm scope and data boundaries with you before any connection. The pilot is a one-time service. Annual licensing is quoted separately. There is no automatic renewal.
+We agree on one authorized MCP server and one release workflow before connecting. We check up to two read-only examples on synthetic data and one restriction if your policy source supports it. A denied operation is skipped. When the evidence is missing, we mark the restriction as unverified.
 
-**[Request a pilot by email](mailto:contact@khanincreative.com?subject=MCP%20Review%20Desk%20pilot&body=Team%3A%20%0AWorkflow%20to%20check%3A%20%0ATime%20zone%3A%20)** or write to **contact@khanincreative.com**. Tell us which workflow you need to keep working and your time zone. Leave out credentials, server addresses, logs and customer records.
+The setup price includes the review. The evaluation starts when the new workspace is created. Annual Enterprise licensing and ongoing support are separate. No automatic renewal.
+
+**[Discuss a review by email](mailto:contact@khanincreative.com?subject=MCP%20Review%20Desk%20pilot&body=Team%3A%20%0AWorkflow%20to%20check%3A%20%0ATime%20zone%3A%20)** or write to **contact@khanincreative.com**. Tell us which workflow you need to keep working and your time zone. Leave out credentials, server addresses, logs and customer records.
 
 [Share private feedback](mailto:contact@khanincreative.com?subject=MCP%20Review%20Desk%20feedback&body=What%20worked%3A%20%0AWhat%20was%20unclear%3A%20%0AWhat%20would%20make%20this%20useful%20for%20your%20next%20release%3A%20) · [Open a public product suggestion](https://github.com/AndriiKhanin/mcp-review-desk/issues/new?template=feedback.yml)
 
