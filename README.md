@@ -7,7 +7,7 @@
 
 **Know what changed before you ship an MCP server.**
 
-[Walk through a release](examples/release.md) · [Try the free suite](https://github.com/AndriiKhanin/mcp-agent-security-test-suite) · [Get a release review from €190](mailto:contact@khanincreative.com?subject=MCP%20Review%20Desk%20pilot&body=Team%3A%20%0AWorkflow%20to%20check%3A%20%0ATime%20zone%3A%20) · [По-русски](README.ru.md)
+[Walk through a release](examples/release.md) · [Try the free suite](https://github.com/AndriiKhanin/mcp-agent-security-test-suite) · [Get a release review from €190](mailto:contact@khanincreative.com?subject=MCP%20Review%20Desk%20pilot&body=Team%3A%20%0AWorkflow%20to%20check%3A%20%0ATime%20zone%3A%20)
 
 Your AI assistant could read a record yesterday. Today the server still responds, but the role has lost access and a field has disappeared. Would your release pipeline notice?
 
@@ -36,7 +36,9 @@ These results come from an isolated test server. [See the before-and-after repor
 | Review | Compare reports using the CLI and offline desk | Track changes, assign owners and require passing evidence in CI |
 | Operations | Run in your own environment | Project access, signed summaries, scheduled backups and an offline edition |
 
-The public suite is open source. Enterprise is privately distributed for evaluation and licensed deployment. Compatibility results come from your client tests. A passing check covers the agreed cases only.
+The public suite is open source. [Build the free offline desk](https://github.com/AndriiKhanin/mcp-agent-security-test-suite/tree/a3a28b002b83a2ba00fef1a559d09358cb6f1376/desk) to compare a change locally. It opens in English and works without an account or a network connection.
+
+Enterprise is privately distributed for evaluation and licensed deployment. Compatibility results come from your client tests. A passing check covers the agreed cases only.
 
 ## One project, two ways to start
 
