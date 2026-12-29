@@ -1,0 +1,10 @@
+# Do not convert bytes covered by the published checksums.
+docs/routing.mp4 binary
+docs/routing-*.pdf binary
+docs/routing-client.zip binary
+docs/routing-transcript.txt text eol=lf
+# Keep the final blank cue separator from the checksummed WebVTT export.
+docs/routing.vtt text eol=lf whitespace=-blank-at-eof
+docs/routing-SHA256SUMS.txt text eol=lf
+docs/One-Check.html text eol=lf
+docs/one-check.js text eol=lf

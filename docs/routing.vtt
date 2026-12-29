@@ -1,0 +1,62 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.450
+Every read passed. Why did two tickets reach the wrong team?
+
+00:00:04.450 --> 00:00:09.200
+We start a local Memory server with six synthetic support tickets.
+
+00:00:09.200 --> 00:00:13.350
+We already know which team should receive each ticket.
+
+00:00:13.350 --> 00:00:18.500
+For each ticket we run a search, then open its details.
+
+00:00:18.500 --> 00:00:23.450
+All six match the independent routing list. All 42 checks pass.
+
+00:00:23.450 --> 00:00:27.900
+Now we change the order of the rows in the incoming file.
+
+00:00:27.900 --> 00:00:32.350
+SR-102 shows Refunds in both search and ticket details.
+
+00:00:32.350 --> 00:00:36.900
+The routing list assigns SR-102 to Delivery. Both tools got it wrong.
+
+00:00:36.900 --> 00:00:41.350
+SR-104 went to Delivery. It belongs in Refunds.
+
+00:00:41.350 --> 00:00:45.350
+The totals still look right. Every team has exactly two tickets.
+
+00:00:45.350 --> 00:00:49.450
+The importer paired rows by position. Sorting changed the pairs.
+
+00:00:49.450 --> 00:00:53.650
+We match by ticket ID and keep the rows in their new order.
+
+00:00:53.650 --> 00:00:56.650
+We repeat the same reads against the corrected import.
+
+00:00:56.650 --> 00:01:00.140
+Both tickets reach the right team. All 42 checks pass again.
+
+00:01:00.140 --> 00:01:03.040
+The report compares all three runs.
+
+00:01:03.040 --> 00:01:07.000
+Memory handled 36 reads. Casbin denied full graph access in 18 tests.
+
+00:01:07.000 --> 00:01:10.620
+We tested the policy separately. No full graph read reached the server.
+
+00:01:10.620 --> 00:01:14.800
+The client ZIP includes the report and results without raw replies.
+
+00:01:14.800 --> 00:01:19.240
+The engineering handover includes reusable tests for the next release.
+
+00:01:19.240 --> 00:01:25.200
+The one-page brief explains what broke, what changed and what passed.
+

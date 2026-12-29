@@ -7,7 +7,7 @@
 
 **Two calls passed. One invoice belongs to the wrong customer.**
 
-[Try the interactive example](https://andriikhanin.github.io/mcp-review-desk/) · [Open the one-page report](docs/workflow-comparison.pdf) · [Request a review from €190](#one-project-two-ways-to-start)
+[Try the interactive example](https://andriikhanin.github.io/mcp-review-desk/) · [Watch the 85-second review](https://andriikhanin.github.io/mcp-review-desk/routing.html) · [Build one free test](https://andriikhanin.github.io/mcp-review-desk/check.html) · [Open the one-page report](docs/workflow-comparison.pdf) · [Request a review from €190](#one-project-two-ways-to-start)
 
 An assistant reads customer `C-218`, then asks for their invoices. Both replies pass their individual checks. The second invoice belongs to `C-142`. A release that looks healthy could show one customer another customer's bill.
 
@@ -39,7 +39,7 @@ The release owner can follow failures across projects, open a specific check, as
 
 ![Enterprise showing six fictional projects, check history, a blocked release and its owner](assets/overview.png)
 
-*Enterprise 2.0 RC4. All examples use fictional data.*
+*These two workspace screenshots show Enterprise 2.0 RC4. [Watch the RC5 review](https://andriikhanin.github.io/mcp-review-desk/routing.html). All examples use fictional data.*
 
 </details>
 
@@ -63,6 +63,56 @@ In this fictional support example, the contact belongs to `CO-617`, but the serv
 After both fixes, all six checks pass. The team can export the rules and rerun them in CI using its own test responses. The offline example makes no server calls.
 
 </details>
+
+## Hand over an integration with evidence
+
+**24 reads passed. Six invoices were wrong.** We ran a second example against a local MCP server backed by SQLite. One update repeated items shipped in two parts and dropped items with no shipment. A €35 duplicate hid a missing €35 item. Both the line count and the €78 total still matched on that invoice.
+
+The invoice update passed 80 of 96 checks. The corrected query passed all 96 on the same twelve fictional invoices. Amounts are synthetic. Enterprise can require this kind of trial before release. A trusted CI job reports counts and a file digest for the current build. An independent reviewer matches the approved plan and results locally. The release vote remains separate.
+
+[Explore the three examples](https://andriikhanin.github.io/mcp-review-desk/partners.html) · [Read the two-page report](docs/partner-review.pdf) · [Propose a partner pilot](https://andriikhanin.github.io/mcp-review-desk/partners.html#pilot)
+
+## Watch an Enterprise RC5 review from start to finish
+
+A local Memory MCP server answered all 12 reads in the update. Search and ticket details agreed. Two of six synthetic tickets still went to the wrong team. The importer matched rows by position, so a change in order swapped two assignments. Matching by ticket ID took the retest from 40 to 42 checks passed.
+
+[Watch the recording](https://andriikhanin.github.io/mcp-review-desk/routing.html) · [Read the brief](docs/routing-brief.pdf) · [Open the report](docs/routing-review.pdf) · [Test one field for free](https://andriikhanin.github.io/mcp-review-desk/check.html#routing)
+
+The three stages used 36 local reads and 18 separate Casbin decisions. No restricted calls were sent. The unsigned example shows a data mapping issue in the test importer. Server-side authorization and customer deployments are outside its scope.
+
+In a separate local release exercise, the corrected build passed three consecutive trials. A second test account verified the evidence and cast a separate vote. Revoking the CI submission key then held the same build with all 42 conditions still satisfied. Its earlier signed approval remained a record of the past decision.
+
+## Which price does the client see?
+
+The same MCP reply returned €21 for a cap in structured data and €63 in text. One formatter matched products by row position after a reorder. The fix matched by product ID. In a separate check, seven client paths agreed on the results of five workflows across three releases and 840 reads.
+
+[Compare the seven paths](https://andriikhanin.github.io/mcp-review-desk/lab.html) · [Run the two-product example](docs/price-lab.mjs)
+
+```sh
+node docs/price-lab.mjs --client local
+```
+
+The example needs Node.js 22.18 or later and uses local arrays. It starts three small MCP servers in turn, reads one synthetic price list from each and checks both products. To connect your own local client, use `node docs/price-lab.mjs --stdio update`, then call `list_prices` with `{"sample":"Store-02"}`. Use `retest` for the corrected version.
+
+Want to try an SDK you already use? Put the example in a trusted, isolated test project with the relevant package installed. Use `--client sdk` for the MCP TypeScript SDK, `--client vercel` for the Vercel AI SDK, or `--client args` and `--client message` for the two LangChain modes. The command uses the same fixed local server. [Read the result code](https://andriikhanin.github.io/mcp-review-desk/lab.html#check) without sharing any replies. The code only describes the client mode and the six observations. Completing this example does not approve any release.
+
+The lab records local SDK and CLI behavior. A LangChain invocation with plain arguments exposed only text in our setup. ToolMessage also exposed the structured artifact. Each path used the same Enterprise checks. No hosted products or language models were evaluated.
+
+[What if every path agrees on the wrong price?](https://andriikhanin.github.io/mcp-review-desk/lab.html#shared) In a separate 120-read experiment, we changed both representations for two of four stores. All six client paths agreed, but 12 of 24 answers failed the independent catalog check. After the fix all 24 answers matched. Requiring structured data left four results unverified on the text-only path.
+
+[Prepare a review brief](https://andriikhanin.github.io/mcp-review-desk/scope.html) for your team, your client or a joint example. Choose from seven workflows and two one-time services. Download the scope, print it or open a draft email. The hourly cost you enter for the break-even calculation stays in your browser.
+
+## Keep one check in your own pipeline
+
+[Start in the browser](https://andriikhanin.github.io/mcp-review-desk/check.html) or save [the offline tool](docs/One-Check.html). Try the fictional support ticket first. Then compare a field in two sanitized MCP tool results. The check runs on your device. Save the [free runner](docs/one-check.js) and the generated rule in your private job.
+
+```sh
+node one-check.js --example update
+node one-check.js --example fixed
+node one-check.js one-rule.json reply.json
+```
+
+With Node.js 22 or later, expect exit 1 for the example update and 0 after the fix. Exit 2 means the input could not be evaluated. Rule files contain an expected value and path. Keep them private. Only the verdict and a short reason appear in the runner output. This checks a single field and channel. It makes no MCP calls or release decisions. See [the field check guide](ONE-CHECK.md) for precise limits.
 
 ## Pick a starting point
 

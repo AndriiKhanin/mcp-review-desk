@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self'; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Two tools agreed on the wrong team · MCP Review Desk</title>
+<meta name="description" content="Watch a real local MCP review on synthetic tickets. See how two incorrect assignments survived 12 successful reads, then inspect the fix, retest and client report.">
+<link rel="canonical" href="https://andriikhanin.github.io/mcp-review-desk/routing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MCP Review Desk">
+<meta property="og:title" content="Two tools agreed. Both were wrong.">
+<meta property="og:url" content="https://andriikhanin.github.io/mcp-review-desk/routing.html">
+<meta property="og:description" content="Follow six synthetic support tickets from a local MCP check to the client report.">
+<meta property="og:image" content="https://andriikhanin.github.io/mcp-review-desk/routing-preview.png">
+<meta property="og:image:alt" content="The ticket routing review and the verified cause of two swapped assignments.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10333d">
+<link rel="stylesheet" href="partners.css">
+<link rel="stylesheet" href="routing.css">
+<script src="routing.js" defer></script>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main"><a class="brand" href="index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 42"><path fill="#123d49" d="M20 1 38 8v11c0 11-9 18-18 22C11 37 2 30 2 19V8Z"/><path fill="#63ebce" d="m8 16 6-2 5 5 10-10 5 2-15 15Z"/><path fill="#fff" d="m10 24 6 1 3 3 11-11v7L19 35Z"/></svg>MCP Review Desk</a>
+<div class="links"><a href="check.html#routing">Try one field</a><a href="#reports">Client files</a><a class="button outlined" href="scope.html#routing">Plan a review <span aria-hidden="true">→</span></a></div>
+</nav></header>
+<main>
+<section class="wrap story" aria-labelledby="outcome">
+  <div class="summary">
+    <p class="eyebrow"><i></i> Enterprise walkthrough &nbsp; / &nbsp; 01:25</p>
+    <h1 id="outcome">Two tools agreed.<br>Both were wrong.</h1>
+    <p class="lead">Search and ticket details showed the wrong team for two requests. All 12 reads passed. An independent routing list exposed the error.</p>
+    <div class="row"><a class="button strong" href="routing-review.pdf">Read the report <span aria-hidden="true">↗</span></a><a class="text-link" href="#compare">Inspect the tickets ↓</a></div>
+    <p class="detail">Recorded in Enterprise on a local Memory MCP server. Six synthetic tickets. No customer data.</p>
+  </div>
+  <div class="movie" id="watch">
+    <div class="screen">
+      <video id="film" controls playsinline preload="none" poster="routing-poster.png" width="1440" height="920" aria-label="Reviewing six support tickets, with on-screen English captions" aria-describedby="description">
+        <source src="routing.mp4" type="video/mp4">
+        <a href="routing.mp4">Open the recording</a>
+      </video>
+      <button id="play" hidden><img src="routing-poster.png" width="1440" height="810" alt=""><span class="player-bar"><span class="circle"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 2.5 18 10 5 17.5Z"/></svg></span>Play walkthrough <span class="time">01:25</span></span></button>
+    </div>
+    <div id="description"><span>Silent · English captions</span><a href="routing-transcript.txt">Transcript</a><a href="routing.mp4" download>Save video ↓</a></div>
+    <p id="fallback" hidden>Open the <a href="routing.mp4">MP4</a> in your video player or use the <a href="routing-transcript.txt">transcript</a>.</p>
+  </div>
+</section>
+<div class="wrap playlist" id="chapters" role="group" aria-label="Play from a chapter" hidden>
+  <button data-time="0"><small>00:00</small>Scope</button>
+  <button data-time="12.1"><small>00:12</small>Reference</button>
+  <button data-time="23.3"><small>00:23</small>Update</button>
+  <button data-time="40.9"><small>00:41</small>Cause</button>
+  <button data-time="53.35"><small>00:53</small>Retest</button>
+  <button data-time="60"><small>01:00</small>Handover</button>
+</div>
+<section class="case-file" id="compare" aria-labelledby="diagnosis">
+<div class="wrap comparison">
+ <div>
+   <p class="eyebrow">The missed signal</p>
+   <h2 id="diagnosis">Every team still had two tickets.</h2>
+   <p class="lead">Sorting the input swapped rows two and four. The importer assigned teams by row position, so SR-102 went to Refunds and SR-104 to Delivery.</p>
+   <p class="explanation">We changed the importer to match ticket IDs and kept the new sort order. Both tools then returned the expected team for every ticket.</p>
+   <a class="text-link" href="check.html#routing">Test the SR-102 queue field for free <span aria-hidden="true">→</span></a>
+ </div>
+ <div class="ledger">
+   <div id="switch" role="group" aria-label="Choose a run" hidden>
+     <button data-run="0" aria-pressed="false">Reference</button>
+     <button data-run="1" aria-pressed="true">Update</button>
+     <button data-run="2" aria-pressed="false">Retest</button>
+   </div>
+   <table>
+     <caption class="sr-only">Team expected by the support desk and returned by each tool</caption>
+     <thead><tr><th scope="col">Ticket</th><th scope="col">Expected</th><th scope="col">Search</th><th scope="col">Details</th></tr></thead>
+     <tbody id="results">
+       <tr data-reference="Billing Billing" data-retest="Billing Billing"><th scope="row">SR-101</th><td>Billing</td><td>Billing</td><td>Billing</td></tr>
+       <tr data-reference="Delivery Delivery" data-retest="Delivery Delivery" class="wrong"><th scope="row">SR-102</th><td>Delivery</td><td>Refunds</td><td>Refunds</td></tr>
+       <tr data-reference="Delivery Delivery" data-retest="Delivery Delivery"><th scope="row">SR-103</th><td>Delivery</td><td>Delivery</td><td>Delivery</td></tr>
+       <tr data-reference="Refunds Refunds" data-retest="Refunds Refunds" class="wrong"><th scope="row">SR-104</th><td>Refunds</td><td>Delivery</td><td>Delivery</td></tr>
+       <tr data-reference="Billing Billing" data-retest="Billing Billing"><th scope="row">SR-105</th><td>Billing</td><td>Billing</td><td>Billing</td></tr>
+       <tr data-reference="Refunds Refunds" data-retest="Refunds Refunds"><th scope="row">SR-106</th><td>Refunds</td><td>Refunds</td><td>Refunds</td></tr>
+     </tbody>
+   </table>
+   <div id="score" role="status"><span>Update · 4 of 6 tickets correct</span><strong>40 / 42 checks</strong></div>
+   <p class="detail">Each stage covers 12 reads, 6 policy decisions, 12 checks across replies and 12 comparisons with the approved list.</p>
+ </div>
+</div>
+</section>
+<section class="wrap handoff" id="reports" aria-labelledby="package">
+ <div>
+   <p class="eyebrow">From this recording</p>
+   <h2 id="package">What the client receives</h2>
+   <p class="lead">Read the outcome in one page or inspect the checks behind it. The client archive leaves out raw replies, tool names and build aliases.</p>
+   <p class="detail">These sample files are unsigned. The review informs a release decision. A separate reviewer and the owner make that decision.</p>
+ </div>
+ <div class="downloads">
+   <a href="routing-brief.pdf"><b>Decision brief</b><span>PDF · 1 page ↗</span></a>
+   <a href="routing-review.pdf"><b>Findings and retest</b><span>PDF · 2 pages ↗</span></a>
+   <a href="routing-client.zip" download><b>Client archive</b><span>HTML + JSON · ZIP ↓</span></a>
+   <a class="hash" href="routing-SHA256SUMS.txt">File checksums · SHA-256 ↗</a>
+ </div>
+</section>
+<details class="wrap limits">
+ <summary>What did the exercise actually test?</summary>
+ <p>Enterprise launched the <a href="https://github.com/modelcontextprotocol/servers/tree/main/src/memory">Memory reference server</a> 2.2.4 locally over stdio. It ran six searches and six detail reads in each of three stages. The issue came from the example importer. We made no changes to the server.</p>
+ <p>A separate Casbin policy denied 18 requests to read the entire graph. The client sent zero restricted calls. Server-side enforcement, customer permissions and production behavior remain unverified. This page presents recorded results and never connects to your server.</p>
+</details>
+<section class="deal">
+ <div class="wrap">
+  <div><p class="eyebrow">One approved workflow</p><h2>Which result must survive your next release?</h2>
+    <p class="lead">Choose a review or keep the tests in one CI pipeline. We agree on the synthetic cases and the expected answers with your team first.</p>
+    <a class="text-link" href="scope.html#routing-partner">Plan a joint example <span aria-hidden="true">→</span></a></div>
+  <div class="offers">
+   <a href="scope.html#routing"><div><h3>Release review</h3><p>Up to two read-only examples, a report and one retest within 30 days.</p></div><b>€190 →</b></a>
+   <a href="scope.html#routing-ci"><div><h3>CI handover</h3><p>Includes the review, setup in one pipeline, reusable tests, a walkthrough and 30 days of Enterprise.</p></div><b>€590 total →</b></a>
+   <p class="detail">One-time fees before applicable taxes. No automatic renewal.</p>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="wrap"><span>Khanin Creative · MCP Review Desk</span><a href="mailto:contact@khanincreative.com">contact@khanincreative.com</a><a href="https://github.com/AndriiKhanin/mcp-review-desk">GitHub <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>

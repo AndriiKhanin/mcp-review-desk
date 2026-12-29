@@ -1,0 +1,97 @@
+/* The estimate is the only content printed or placed in a draft. */
+[hidden] {display:none!important}
+main {padding-block:53px 0}
+.start h1 {font-size:clamp(43px,4.24vw,70px);margin:18px 0 16px}
+.start .lead {max-width:71ch;font-size:19px}
+.planner,.cost,.bottom {display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(36px,6.6vw,101px);align-items:start}
+.planner {padding:44px 0 65px}
+.settings,.settings label,.compute label {display:grid;gap:8px;min-width:0;font-weight:630;line-height:1.32}
+.settings {gap:25px;padding-top:8px}
+.settings .detail,.compute .detail {font-weight:460}
+fieldset,legend {border:0;margin:0;padding:0;min-width:0}
+legend {margin-bottom:14px;font-size:22px;letter-spacing:-.03em}
+.options,.pair {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#workflow .options label:last-child {grid-column:1/-1}
+.pair {gap:16px}
+.options label {display:flex;align-items:flex-start;gap:11px;width:100%;padding:16px 13px;background:#fff;border:1px solid #cedad5;border-radius:10px;cursor:pointer}
+.options label:has(input:checked) {background:#e2f5eb;border-color:#20775f;box-shadow:inset 0 0 0 1px #20775f}
+.options label:hover {border-color:#20775f}
+.options input {width:17px;height:17px;margin:2px 0 0;accent-color:#006c53;flex-shrink:0;cursor:pointer}
+.options span {min-width:0}
+select,input:not([type=radio]) {width:100%;min-width:0;max-width:100%;font:inherit;font-weight:490;border-radius:8px;border:1px solid #b9cac3;min-height:46px;color:var(--ink);padding:10px;background:white}
+select {cursor:pointer}
+select:focus-visible,input:focus-visible {outline:3px solid #358fde;outline-offset:3px}
+.options small {display:block;margin-top:4px;color:var(--muted);font-size:14px;font-weight:470}
+.offers-choice b {display:block;margin-top:13px;font-size:20px;letter-spacing:-.018em;color:var(--accent)}
+.estimate {border-radius:18px;background:var(--night);color:white;padding:clamp(23px,3vw,40px);min-width:0}
+.estimate>div:first-child,.price,.actions {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.estimate>div:first-child {color:var(--mint);font-size:15px;font-weight:610}
+.estimate>div:first-child span {color:#c6e5df;font-weight:480}
+.estimate h2 {font-size:clamp(29px,3vw,41px);margin:14px 0 13px}
+.estimate #promise,.estimate .assess,.estimate li {color:#e3f2ef;font-size:16px;line-height:1.46}
+.estimate .assess {color:#b4ebd8;margin-top:12px}
+.estimate h3 {margin-top:24px;padding-top:22px;border-top:1px solid #496971;font-size:20px;letter-spacing:-.015em}
+.estimate ul {margin:13px 0;padding-left:22px}
+.estimate li::marker {color:var(--mint)}
+.estimate li+li {margin-top:8px}
+.price {border-top:1px solid #496971;margin-top:20px;padding-top:16px;font-weight:560}
+.price b {font-weight:680;letter-spacing:-.04em;font-size:36px;color:var(--mint)}
+.terms,.estimate .contact {color:#c2dadd;font-size:14px;max-width:51ch}
+.actions {margin-top:23px;justify-content:flex-start;gap:18px}
+.estimate .strong {color:var(--night);background:var(--mint);min-height:46px;padding:12px 19px}
+.estimate .strong:hover {background:#b4f7da}
+.estimate button {text-align:left;color:#fff;padding-inline:0}
+.estimate button:hover {text-decoration:underline;text-underline-offset:4px}
+.actions.minor {margin:3px 0 0;gap:24px;font-size:14px}
+.minor button {color:#cae7e4;font-weight:530}
+.estimate .contact {margin-top:15px}
+#status:not(:empty) {padding:10px 0 0;color:var(--mint);font-size:15px}
+.cost,.bottom {border-block:1px solid var(--line);padding-block:62px;align-items:center}
+.cost h2,.bottom h2 {font-size:clamp(30px,3.2vw,45px);max-width:23ch}
+.cost p:not(.eyebrow,.detail),.bottom p {font-size:18px;line-height:1.5;color:var(--body)}
+.compute {padding:28px;display:grid;gap:14px;background:#e1eee6;border-radius:12px;min-width:0}
+.compute output {font-size:22px;line-height:1.26;letter-spacing:-.03em;font-weight:590}
+.compute input[aria-invalid=true] {border-color:var(--rust)}
+.bottom {border-top:none}
+.bottom a {justify-self:end}
+@media(min-width:895px) and (max-width:1060px) {
+  .planner,.cost,.bottom {gap:32px}
+  .options label {padding:14px 10px;gap:7px}
+  .pair {grid-template-columns:1fr}
+  .estimate .actions {gap:13px}
+}
+@media(max-width:894px) {
+  main {padding-top:35px}
+  .planner,.cost,.bottom {grid-template-columns:minmax(0,1fr);gap:30px;padding-block:36px}
+  .bottom a {justify-self:start}
+}
+@media(max-width:555px) {
+  .start h1 {font-size:clamp(34px,9vw,45px)}
+  .start .lead,.cost p:not(.eyebrow,.detail),.bottom p {font-size:17px}
+  .settings {gap:22px}
+  .options,.pair {grid-template-columns:minmax(0,1fr)}
+  .options label {padding:14px}
+  .offers-choice b {font-size:18px;margin-top:6px}
+  legend {font-size:20px}
+  .actions {gap:8px 18px}
+  .minor button {font-size:14px}
+  .estimate {padding:21px}
+  .compute {padding:21px}
+}
+@media print {
+  @page {size:A4;margin:16mm 18mm}
+  :root {background:white}
+  nav .links,.start,.settings,.cost,.bottom,.actions,.estimate #status,footer {display:none}
+  .wrap {width:100%}
+  nav {min-height:65px}
+  main,.planner {display:block;padding:0}
+  .estimate {background:none;border:none;padding:26px 0}
+  .estimate,.estimate>div:first-child,.estimate>div:first-child span,.estimate #promise,
+  .estimate .assess,.estimate li,.estimate .terms,.estimate .contact,.price b {color:#102f3c}
+  .estimate .terms {max-width:none}
+  .estimate li::marker {color:var(--accent)}
+  .estimate .assess {font-weight:620}
+  .estimate .contact {font-size:16px;font-weight:650;margin-top:29px}
+  .estimate .contact::before {content:"To discuss scope and timing, email "}
+  .estimate .contact::after {content:"This brief grants no access and creates no order.";display:block;font-weight:480;margin-top:9px}
+}

@@ -1,0 +1,20 @@
+00:00  Scope    Every read passed. Why did two tickets reach the wrong team?
+00:04  Scope    We start a local Memory server with six synthetic support tickets.
+00:09  Scope    We already know which team should receive each ticket.
+00:13  Reference    For each ticket we run a search, then open its details.
+00:18  Reference    All six match the independent routing list. All 42 checks pass.
+00:23  Update    Now we change the order of the rows in the incoming file.
+00:27  Update    SR-102 shows Refunds in both search and ticket details.
+00:32  Update    The routing list assigns SR-102 to Delivery. Both tools got it wrong.
+00:36  Update    SR-104 went to Delivery. It belongs in Refunds.
+00:41  Cause    The totals still look right. Every team has exactly two tickets.
+00:45  Cause    The importer paired rows by position. Sorting changed the pairs.
+00:49  Cause    We match by ticket ID and keep the rows in their new order.
+00:53  Retest    We repeat the same reads against the corrected import.
+00:56  Retest    Both tickets reach the right team. All 42 checks pass again.
+01:00  Handover    The report compares all three runs.
+01:03  Handover    Memory handled 36 reads. Casbin denied full graph access in 18 tests.
+01:07  Handover    We tested the policy separately. No full graph read reached the server.
+01:10  Handover    The client ZIP includes the report and results without raw replies.
+01:14  Handover    The engineering handover includes reusable tests for the next release.
+01:19  Handover    The one-page brief explains what broke, what changed and what passed.
