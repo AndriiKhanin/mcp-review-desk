@@ -5,19 +5,45 @@
   </picture>
 </h1>
 
-**Know what changed before you ship an MCP server.**
+**Two calls passed. One invoice belongs to the wrong customer.**
 
-[Walk through a release](examples/release.md) · [Try the free suite](https://github.com/AndriiKhanin/mcp-agent-security-test-suite) · [Get a release review from €190](mailto:contact@khanincreative.com?subject=MCP%20Review%20Desk%20pilot&body=Team%3A%20%0AWorkflow%20to%20check%3A%20%0ATime%20zone%3A%20)
+[Try the interactive example](https://andriikhanin.github.io/mcp-review-desk/) · [Open the one-page report](docs/workflow-comparison.pdf) · [Request a review from €190](#one-project-two-ways-to-start)
 
-Your AI assistant could read a record yesterday. Today the server still responds, but the role has lost access and a field has disappeared. Would your release pipeline notice?
+An assistant reads customer `C-218`, then asks for their invoices. Both replies pass their individual checks. The second invoice belongs to `C-142`. A release that looks healthy could show one customer another customer's bill.
 
-MCP Review Desk helps engineering teams check the workflows their assistants rely on. Compare the latest build with your agreed examples, see the cause of each mismatch and hold the release until the evidence is current.
+MCP Review Desk compares the records across approved calls, explains the mismatch and shows whether a fix holds under the same rules.
 
-![MCP Review Desk Enterprise showing a demo review queue, open issues and release history for six fictional projects](assets/overview.png)
+[![Fictional billing workflow with a mismatch on the second invoice and the forecast model spend](docs/preview.png)](https://andriikhanin.github.io/mcp-review-desk/)
 
-*Enterprise 2.0 release candidate. The screenshot uses fictional data.*
+## What changes after a fix?
 
-## What would block a release?
+| Agreed check | Reference | Update | Retest |
+| --- | ---: | ---: | ---: |
+| Individual reads | 2 of 2 | 2 of 2 | 2 of 2 |
+| Invoice owners | Both match | **Row 2 differs** | Both match |
+| Combined replies, limit 8,192 B | 164 B | **20,337 B** | 164 B |
+| Combined read time, limit 800 ms | 280 ms | **920 ms** | 250 ms |
+| Projected model spend, €100 monthly limit | €93.75 | **€487.50** | €81.25 |
+| **Checks passed** | **6 of 6** | **2 of 6** | **6 of 6** |
+
+These records, token counts and rates are fictional. The estimate repeats one sample 25,000 times per month. Move the volume slider in the example to see when each version crosses the budget. The [offline example](examples/billing-demo.html) works without an account or a connection. Choose **Download raw file** on GitHub and open it locally.
+
+<details>
+<summary>How the team investigates and retests the issue in Enterprise</summary>
+
+The engineer sees the exact row and the two fields that disagree. The team can cap reply size and elapsed read time, rerun the checks and export them for CI. Spend checks use token counts supplied by the team and its chosen rates. The server alone cannot tell you the model bill.
+
+![Enterprise showing two successful reads, the mismatched invoice and the monthly model budget](assets/workflow.png)
+
+The release owner can follow failures across projects, open a specific check, assign a reviewer and require current evidence before a release.
+
+![Enterprise showing six fictional projects, check history, a blocked release and its owner](assets/overview.png)
+
+*Enterprise 2.0 RC4. All examples use fictional data.*
+
+</details>
+
+## When permissions or fields change
 
 | Agreed check | Observed after the update | Release impact |
 | --- | --- | --- |
@@ -43,8 +69,8 @@ After both fixes, all six checks pass. The team can export the rules and rerun t
 | | [Free suite](https://github.com/AndriiKhanin/mcp-agent-security-test-suite) | Enterprise |
 | --- | --- | --- |
 | Best fit | One engineer reviewing a release | Teams that need repeatable checks and independent approval |
-| Evidence | Local, redacted inputs | Approved server connections and agreed read-only cases |
-| Review | Compare reports using the CLI and offline desk | Track changes, assign owners and require passing evidence in CI |
+| Evidence | Local, redacted inputs | Approved read-only cases, linked records, size and timing limits |
+| Review | Compare reports using the CLI and offline desk | Track changes, assign reviews, check model budgets offline and enforce release criteria in CI |
 | Operations | Run in your own environment | Project access, signed summaries, scheduled backups and an offline edition |
 
 The public suite is open source. [Build the free offline desk](https://github.com/AndriiKhanin/mcp-agent-security-test-suite/tree/a3a28b002b83a2ba00fef1a559d09358cb6f1376/desk) to compare a change locally. It opens in English and works without an account or a network connection.
