@@ -27,6 +27,17 @@ MCP Review Desk helps engineering teams check the workflows their assistants rel
 
 These results come from an isolated test server. [See the before-and-after report and retest steps](examples/release.md).
 
+<details>
+<summary>See how a successful reply can send a ticket to the wrong company</summary>
+
+In this fictional support example, the contact belongs to `CO-617`, but the server returns company `CO-802`. The second ticket also has no owner. Four of six checks pass. The two failures show which fields to fix.
+
+![Offline response tests showing a company ID mismatch and a missing owner on the second ticket](assets/response-tests.png)
+
+After both fixes, all six checks pass. The team can export the rules and rerun them in CI using its own test responses. The offline example makes no server calls.
+
+</details>
+
 ## Pick a starting point
 
 | | [Free suite](https://github.com/AndriiKhanin/mcp-agent-security-test-suite) | Enterprise |
