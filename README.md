@@ -1,4 +1,4 @@
-<h1>
+<h1 id="mcp-review-desk">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/review-desk-still.webp">
     <img src="assets/review-desk.webp" width="100%" alt="MCP Review Desk — Changes in sight. Releases under control.">
