@@ -1,4 +1,9 @@
-# MCP Review Desk
+<h1>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/review-desk-still.webp">
+    <img src="assets/review-desk.webp" width="100%" alt="MCP Review Desk — Changes in sight. Releases under control.">
+  </picture>
+</h1>
 
 **Know what changed before you ship an MCP server.**
 
