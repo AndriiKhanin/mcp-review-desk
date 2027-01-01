@@ -9,6 +9,8 @@
 
 [Try the interactive example](https://andriikhanin.github.io/mcp-review-desk/) · [Watch the 85-second review](https://andriikhanin.github.io/mcp-review-desk/routing.html) · [Build one free test](https://andriikhanin.github.io/mcp-review-desk/check.html) · [Open the one-page report](docs/workflow-comparison.pdf) · [Request a review from €190](#one-project-two-ways-to-start)
 
+[Try Enterprise](https://andriikhanin.github.io/mcp-review-desk/enterprise.html) · [Compare monitoring plans and one-time services](https://andriikhanin.github.io/mcp-review-desk/enterprise.html#monitoring) · [Read the public methodology](https://andriikhanin.github.io/mcp-review-desk/enterprise.html#method)
+
 An assistant reads customer `C-218`, then asks for their invoices. Both replies pass their individual checks. The second invoice belongs to `C-142`. A release that looks healthy could show one customer another customer's bill.
 
 MCP Review Desk compares the records across approved calls, explains the mismatch and shows whether a fix holds under the same rules.
