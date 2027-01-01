@@ -1,0 +1,22 @@
+name: Public demo
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: public-demo
+  cancel-in-progress: false
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install Chromium and Playwright
+        run: |
+          npm install --no-package-lock --no-save playwright@1.66.1
+          ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Check scenarios and downloaded reports
+        run: node test/public-demo-smoke.mjs
