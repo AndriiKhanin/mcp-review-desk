@@ -30,6 +30,14 @@ for (let attempt=1; attempt<=2; attempt++) {
   try {
     const page = await browser.newPage({acceptDownloads:true});
     page.setDefaultTimeout(10000);
+    if (process.env.DEMO_ALERT_PROBE==='export') {
+      await page.addInitScript(()=>{
+        const create=URL.createObjectURL.bind(URL);
+        URL.createObjectURL=blob=>create(blob.type==='application/json'
+          ? new Blob(['invalid JSON from isolated alert probe'],{type:blob.type})
+          : blob);
+      });
+    }
     const events=[];
     await page.route(collector,async route=>{
       events.push(JSON.parse(route.request().postData()));
@@ -46,6 +54,9 @@ for (let attempt=1; attempt<=2; attempt++) {
       const {label, decision, passed, failed, unknown, exit} = scenario;
       step = label + ' UI';
       await region.getByRole('button', {name:label, exact:true}).click();
+      if (process.env.DEMO_ALERT_PROBE==='scenario' && index===0) {
+        await region.getByText('CI exit 0',{exact:true}).evaluate(element=>{element.textContent='CI exit 9'});
+      }
       const contents = await region.innerText();
       assert.ok(contents.includes(decision), 'Unexpected release decision');
       assert.ok(contents.includes(`${passed} / 4 stores passed`), 'Unexpected number of passing stores');

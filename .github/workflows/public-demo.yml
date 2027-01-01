@@ -18,8 +18,21 @@ jobs:
         run: |
           npm install --no-package-lock --no-save playwright@1.66.1
           ./node_modules/.bin/playwright install --with-deps chromium
-      - name: Check scenarios and downloaded reports
-        run: node test/public-demo-smoke.mjs
+      - name: Verify that isolated faults fail the ordinary browser checks
+        run: |
+          set -o pipefail
+          if DEMO_ALERT_PROBE=scenario node test/public-demo-smoke.mjs 2>&1 | tee scenario.log; then
+            echo 'The wrong CI result incorrectly passed'
+            exit 1
+          fi
+          grep -F 'Attempt 2, Reference UI: Unexpected CI exit code' scenario.log
+          if DEMO_ALERT_PROBE=export node test/public-demo-smoke.mjs 2>&1 | tee export.log; then
+            echo 'The corrupt JSON export incorrectly passed'
+            exit 1
+          fi
+          grep -F 'Attempt 2, Reference JSON download:' export.log
+          echo 'Controlled alert test: both faults detected; reporting failure through the production delivery step.'
+          exit 1
       - name: Deliver check result
         if: ${{ always() && !cancelled() }}
         env:
