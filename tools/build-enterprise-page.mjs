@@ -4,8 +4,8 @@ const docs=new URL('../docs/',import.meta.url);
 const origin='https://andriikhanin.github.io/mcp-review-desk/';
 const copy={
   en:{
-    file:'enterprise.html',alternate:'enterprise-ru.html',language:'RU',description:'Monitor your MCP projects every 15 minutes on your own host. Plans from €29 per month, with a separate pilot and CI implementation.',
-    nav:['Monitoring','Pilot & CI','Methodology','Read in Russian'],
+    file:'enterprise.html',description:'Monitor your MCP projects every 15 minutes on your own host. Plans from €29 per month, with a separate pilot and CI implementation.',
+    nav:['Monitoring','Pilot & CI','Methodology'],
     title:'Know when your MCP server changes',
     abstract:'Monitor your MCP projects every 15 minutes on your own host. See what worsened, what recovered and when it happened.',
     choose:'See monitoring plans',tryDemo:'Try the offline demo',
@@ -26,35 +26,11 @@ const copy={
     ciLink:'Try the standalone CI example',pricing:'Monitoring is ordered separately. If a pilot has already been paid for, agree the implementation balance before placing an order.',
     method:'Public methodology',methodText:'See how we choose expected results, distinguish a confirmed mismatch from missing evidence, and correct disputed findings.',
     methodLink:'Read the methodology',project:'Project home'
-  },
-  ru:{
-    file:'enterprise-ru.html',alternate:'enterprise.html',language:'EN',description:'Мониторинг MCP-проектов каждые 15 минут на вашем хосте. Тарифы от 29 € в месяц, отдельно пилот и внедрение в CI.',
-    nav:['Мониторинг','Пилот и CI','Методика','Read in English'],
-    title:'Узнайте, что изменилось на вашем MCP-сервере',
-    abstract:'Проверяйте MCP-проекты каждые 15 минут на своём хосте. В журнале видно, что ухудшилось, когда проблема появилась и когда всё восстановилось.',
-    choose:'Посмотреть тарифы',tryDemo:'Открыть автономное демо',
-    example:'Пример проекта · Каталог товаров',events:[['09:00','Проверка пройдена'],['09:15','Расхождение в ценах'],['09:30','Восстановление подтверждено']],
-    figure:'Учебный пример. Мониторинг выявляет изменения в рамках настроенных проверок.',
-    plans:'Ежемесячный мониторинг',single:'Один проект',team:'До трёх проектов',month:'в месяц',
-    included:'В обоих тарифах — проверки каждые 15 минут, история, сравнение периодов, журнал инцидентов и восстановления и экспорт отчётов.',
-    channels:'Доступные каналы — почта, Slack, Teams, Jira и GitHub. Хост и аккаунты провайдеров на вашей стороне. Каналы и объём поддержки согласуем до заказа.',
-    contact:'Обсудить подключение',services:'Разовые инженерные услуги',
-    pilotTitle:'Пилот · 190 € разово',
-    pilot:'Для разбора конкретной проблемы. Например, каталог возвращает корректный по формату ответ с неверной ценой. Согласуем один сценарий, воспроизведём его на синтетических данных, объясним результат в отчёте и один раз повторим проверку в течение 30 дней.',
-    pilotLink:'Согласовать пилот',
-    ciTitle:'Внедрение в CI · 590 € всего',
-    ci:'Включает пилот, работающую проверку в одном процессе CI, передачу тестов, разбор и 30 дней Enterprise без автопродления.',
-    ciKeep:'Что остаётся у команды после 30 дней',
-    ciDetails:'В вашем репозитории остаются согласованные тесты, программа для их запуска и конфигурация CI. Проверка использует вашу тестовую среду и доступы. Пока они и CI доступны, тест запускается без аккаунта Review Desk и действующей лицензии Enterprise.',
-    acceptance:'При приёмке ваш инженер запускает проверку с отключённым Enterprise. Задание CI должно остановиться на известной ошибке и пройти после её исправления.',
-    ciLink:'Попробовать автономный пример для CI',pricing:'Мониторинг подключается отдельно. Если вы уже оплатили пилот, согласуйте остаток за внедрение до заказа.',
-    method:'Публичная методика',methodText:'Как мы определяем ожидаемый результат, отличаем расхождение от отсутствия данных и проверяем спорные выводы.',
-    methodLink:'Читать методику',project:'На главную'
   }
 };
 
 function render(lang,c){
-  const [monitoring,services,method,language]=c.nav;
+  const [monitoring,services,method]=c.nav;
   const price=n=>lang==='en'?'€'+n:n+' €';
   return `<!doctype html>
 <html lang="${lang}">
@@ -64,7 +40,6 @@ function render(lang,c){
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="${c.description}">
 <link rel="canonical" href="${origin+c.file}">
-<link rel="alternate" hreflang="${lang==='en'?'ru':'en'}" href="${origin+c.alternate}">
 <link rel="stylesheet" href="enterprise.css">
 <title>${monitoring} · MCP Review Desk Enterprise</title>
 </head>
@@ -73,7 +48,6 @@ function render(lang,c){
   <a class="brand" href="index.html">MCP Review Desk Enterprise</a>
   <nav class="nav" aria-label="MCP Review Desk">
     <a href="#monitoring">${monitoring}</a><a href="#services">${services}</a><a href="#method">${method}</a>
-    <a href="${c.alternate}" hreflang="${lang==='en'?'ru':'en'}" aria-label="${language}">${c.language}</a>
   </nav>
 </header>
 <main class="wrap">
