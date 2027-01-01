@@ -20,3 +20,15 @@ jobs:
           ./node_modules/.bin/playwright install --with-deps chromium
       - name: Check scenarios and downloaded reports
         run: node test/public-demo-smoke.mjs
+      - name: Deliver check result
+        if: ${{ always() && !cancelled() }}
+        env:
+          DEMO_CHECK_TOKEN: ${{ secrets.DEMO_CHECK_TOKEN }}
+          DEMO_CONCLUSION: ${{ job.status }}
+        run: |
+          test -n "$DEMO_CHECK_TOKEN"
+          curl --silent --show-error --fail --retry 3 --max-time 10 \
+            --header "Authorization: Bearer $DEMO_CHECK_TOKEN" \
+            --header "Content-Type: application/json" \
+            --data "$(printf '{"id":%s,"attempt":%s,"conclusion":"%s"}' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$DEMO_CONCLUSION")" \
+            'https://mcp-review-desk-demo-metrics.andrii-khanin.workers.dev/demo-check'
